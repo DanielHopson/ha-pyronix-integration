@@ -123,7 +123,8 @@
     },
     "error": {
       "invalid_pin": "Enter a PIN of 4 to 8 digits.",
-      "no_users": "Choose at least one user."
+      "no_users": "Choose at least one user.",
+      "duplicate_mode": "Each arm mode can be used by one level only."
     }
   },
   "selector": {
@@ -142,9 +143,21 @@
     },
     "force_arm_mode": {
       "options": {
-        "away": "Away (level A)",
-        "night": "Night (level B)",
-        "custom_bypass": "Custom bypass (level C)"
+        "away": "Away",
+        "night": "Night",
+        "home": "Home",
+        "vacation": "Vacation",
+        "custom_bypass": "Custom bypass"
+      }
+    },
+    "level_mode": {
+      "options": {
+        "away": "Away",
+        "night": "Night",
+        "home": "Home",
+        "vacation": "Vacation",
+        "custom_bypass": "Custom bypass",
+        "none": "Not used"
       }
     }
   },
@@ -216,6 +229,9 @@
       },
       "live_updates_resume": {
         "name": "Live updates resume"
+      },
+      "set_level": {
+        "name": "Set level"
       }
     },
     "switch": {
@@ -235,7 +251,7 @@
         },
         "mode": {
           "name": "Mode",
-          "description": "On a level-set panel, which level to set (default away). Ignored by area entities."
+          "description": "On a level-set panel, the arm mode of the level to set (default away). Ignored by area entities."
         }
       }
     },

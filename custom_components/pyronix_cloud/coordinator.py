@@ -14,7 +14,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
-from pyronix_cloud import PanelSnapshot, PyronixError
+from pyronix_cloud import CommandNotConfirmedError, PanelSnapshot, PyronixError
 
 from .client_factory import create_client
 from .command_errors import AUTH_ERRORS, command_error, update_failed
@@ -26,6 +26,7 @@ from .const import (
     MODE_PERSISTENT,
     ConnectionState,
 )
+from .levels import OFF_STATUSES
 from .live import LiveSession
 from .live_control import LiveControl
 from .missed_polls import MissedPolls
@@ -123,7 +124,21 @@ class PyronixCoordinator(DataUpdateCoordinator[PanelSnapshot]):
             HomeAssistantError: The panel did not unset the areas.
         """
         numbers = tuple(areas)
-        await self._async_command(lambda client: client.disarm(numbers))
+
+        async def disarm(client: PyronixClient) -> PanelSnapshot:
+            try:
+                return await client.disarm(numbers)
+            except CommandNotConfirmedError as err:
+                # A panel with a fault reports CanOverride, not Unset, afterwards.
+                after = err.snapshot
+                if after is not None and all(
+                    n in after.areas and after.areas[n].status in OFF_STATUSES
+                    for n in numbers
+                ):
+                    return after
+                raise
+
+        await self._async_command(disarm)
 
     async def async_set_live(self, *, live: bool) -> None:
         """Switch between the live session and polling, then refresh.

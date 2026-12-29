@@ -13,8 +13,11 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import EntityCategory
 
+from pyronix_cloud import SetType
+
 from .const import ConnectionState
 from .entity import PyronixEntity
+from .levels import OFF_STATUSES, level_areas, level_label
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -42,6 +45,8 @@ async def async_setup_entry(
             FaultsSensor(coordinator),
         ]
     )
+    if coordinator.data.set_type is SetType.LEVEL:
+        async_add_entities([SetLevelSensor(coordinator)])
 
 
 class ConnectionStateSensor(PyronixEntity, SensorEntity):
@@ -121,3 +126,26 @@ class FaultsSensor(PyronixEntity, SensorEntity):
         snapshot = self.snapshot
         area_faults = sum(len(area.faults) for area in snapshot.areas.values())
         return len(snapshot.faults) + area_faults
+
+
+class SetLevelSensor(PyronixEntity, SensorEntity):
+    """The panel's name of the level that is set, or "Unset"."""
+
+    _attr_translation_key = "set_level"
+
+    def __init__(self, coordinator: PyronixCoordinator) -> None:
+        """Create the sensor."""
+        super().__init__(coordinator, "set_level")
+
+    @property
+    @override
+    def native_value(self) -> str:
+        """The first level that is not off."""
+        return next(
+            (
+                level_label(area)
+                for area in level_areas(self.snapshot).values()
+                if area.status not in OFF_STATUSES
+            ),
+            "Unset",
+        )
