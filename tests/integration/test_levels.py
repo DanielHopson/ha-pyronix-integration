@@ -22,7 +22,6 @@ from custom_components.pyronix_cloud.levels import level_modes, mode_names
 from pyronix_cloud import AreaStatus, CommandNotConfirmedError
 from pyronix_cloud.testing import dump
 from pyronix_cloud.testing.fake_panel import PanelBehaviour
-from tests.integration.conftest import state_changing
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -71,7 +70,7 @@ async def call(hass: HomeAssistant, service: str) -> None:
 def sent(cloud: FakeCloud) -> list[bytes]:
     panel = cloud.sessions[-1].panel
     assert panel is not None
-    return state_changing(panel.received_commands)
+    return panel.received_commands
 
 
 def test_default_mapping_includes_level_d() -> None:

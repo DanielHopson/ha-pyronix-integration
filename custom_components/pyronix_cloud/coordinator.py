@@ -34,7 +34,6 @@ from .const import (
     MODE_PERSISTENT,
     ConnectionState,
 )
-from .history import EventHistory
 from .levels import OFF_STATUSES
 from .live import LiveSession
 from .live_control import LiveControl
@@ -90,7 +89,6 @@ class PyronixCoordinator(DataUpdateCoordinator[PanelSnapshot]):
         self._missed = MissedPolls()
         self._followup = ArmingFollowUp(self)
         self.last_received: datetime | None = None
-        self.history = EventHistory()
         self.live_control = LiveControl(self, enabled=persistent)
 
     @property
@@ -201,7 +199,6 @@ class PyronixCoordinator(DataUpdateCoordinator[PanelSnapshot]):
                 return await self._live.async_connect()
             async with self._session() as client:
                 snapshot = client.snapshot
-                await self.history.async_refresh(client)
         except AUTH_ERRORS as err:
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN, translation_key="auth_failed"

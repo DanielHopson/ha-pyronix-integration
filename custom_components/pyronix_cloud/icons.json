@@ -20,9 +20,6 @@
       "faults": {
         "default": "mdi:alert-circle-outline"
       },
-      "last_event": {
-        "default": "mdi:history"
-      },
       "live_updates_resume": {
         "default": "mdi:timer-play-outline"
       }

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Paul Fryer
 # SPDX-License-Identifier: Apache-2.0
-"""Sensor entities for the panel link, its age, pauses, faults and events."""
+"""Sensor entities for the panel link, its age, pauses and faults."""
 
 from __future__ import annotations
 
@@ -44,7 +44,6 @@ async def async_setup_entry(
             LiveUpdatesResumeSensor(coordinator),
             FaultsSensor(coordinator),
             LastUpdatedSensor(coordinator),
-            LastEventSensor(coordinator),
         ]
     )
     if coordinator.data.set_type is SetType.LEVEL:
@@ -165,34 +164,6 @@ class LastUpdatedSensor(PyronixEntity, SensorEntity):
     def native_value(self) -> datetime | None:
         """The time of the last successful read, command or push."""
         return self.coordinator.last_received
-
-
-class LastEventSensor(PyronixEntity, SensorEntity):
-    """The newest line of the panel's event log; ``events`` holds the recent ones."""
-
-    _attr_translation_key = "last_event"
-
-    def __init__(self, coordinator: PyronixCoordinator) -> None:
-        """Create the sensor."""
-        super().__init__(coordinator, "last_event")
-
-    @property
-    @override
-    def native_value(self) -> str | None:
-        """The newest event's text."""
-        entries = self.coordinator.history.entries
-        return entries[0].text[:255] if entries else None
-
-    @property
-    @override
-    def extra_state_attributes(self) -> dict[str, list[str]]:
-        """The recent events, newest first, with the panel's local time."""
-        return {
-            "events": [
-                f"{e.when:%d/%m %H:%M} {e.text}" if e.when else e.text
-                for e in self.coordinator.history.entries
-            ]
-        }
 
 
 class SetLevelSensor(PyronixEntity, SensorEntity):

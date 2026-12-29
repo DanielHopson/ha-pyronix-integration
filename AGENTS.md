@@ -65,14 +65,12 @@ custom_components/pyronix_cloud
   services.py         registers the pyronix_cloud.force_arm entity action
   device_firmware.py  updates the device's sw_version when the panel firmware changes
   arming_followup.py  early re-reads while an area is still setting
-  history.py          recent panel events, read only when they may have changed
   alarm_control_panel.py / binary_sensor.py / sensor.py / diagnostics.py (redacted)
         │
         ▼
 pyronix_cloud (library)                       sans-IO unless marked
   client.py           PyronixClient: connect / arm / disarm / close, listeners      (async)
   area_commands.py    sends set/unset, waits for confirmation or refusal            (async)
-  event_log.py        requests the panel's event log (read-only)                    (async)
   not_polling_retry.py  bounded connection retry on cloud reply `n`               (async)
   connection.py       drives a ProtocolSession over a WebSocket, guarantees goodbye (async)
   panel_feed.py       session events → snapshots; waits with deadlines             (async)

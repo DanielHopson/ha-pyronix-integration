@@ -233,9 +233,6 @@
       "live_updates_resume": {
         "name": "Live updates resume"
       },
-      "last_event": {
-        "name": "Last event"
-      },
       "last_updated": {
         "name": "Last updated"
       },

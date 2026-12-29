@@ -14,7 +14,7 @@ from custom_components.pyronix_cloud.arming_followup import (
     RECHECK_SECONDS,
 )
 from pyronix_cloud.testing.fake_panel import PanelBehaviour
-from tests.integration.conftest import PERSISTENT, state_changing
+from tests.integration.conftest import PERSISTENT
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -27,7 +27,7 @@ RARE_POLLS = {"scan_interval": 60}  # so only the re-checks open sessions
 
 
 def commands_sent(cloud: FakeCloud) -> int:
-    return sum(len(state_changing(panel.received_commands)) for panel in cloud.panels)
+    return sum(len(panel.received_commands) for panel in cloud.panels)
 
 
 async def tick(hass: HomeAssistant, times: int = 1) -> None:

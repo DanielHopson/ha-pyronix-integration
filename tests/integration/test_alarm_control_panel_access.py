@@ -24,7 +24,7 @@ from custom_components.pyronix_cloud.const import (
 from custom_components.pyronix_cloud.pin_hash import hash_pin
 from pyronix_cloud.testing import dump
 from pyronix_cloud.testing.fake_panel import PanelBehaviour
-from tests.integration.conftest import PERSISTENT, state_changing, until
+from tests.integration.conftest import PERSISTENT, until
 from tests.integration.test_alarm_control_panel import (
     documents,
     entity_id,
@@ -75,11 +75,7 @@ async def refusal(
 
 
 def sessions_with_commands(cloud: FakeCloud) -> int:
-    return sum(
-        1
-        for s in cloud.sessions
-        if s.panel and state_changing(s.panel.received_commands)
-    )
+    return sum(1 for s in cloud.sessions if s.panel and s.panel.received_commands)
 
 
 @pytest.mark.parametrize("entry_options", [PIN])

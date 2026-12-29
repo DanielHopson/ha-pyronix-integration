@@ -53,8 +53,7 @@ class RefreshButton(PyronixEntity, ButtonEntity):
 
     @override
     async def async_press(self) -> None:
-        """Read the panel state and its event log."""
-        self.coordinator.history.expire()
+        """Read the panel state."""
         await self.coordinator.async_refresh()
 
 

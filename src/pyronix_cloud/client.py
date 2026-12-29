@@ -26,7 +26,6 @@ from pyronix_cloud.errors import (
     NotConnectedError,
     PyronixError,
 )
-from pyronix_cloud.event_log import read_log
 from pyronix_cloud.not_polling_retry import NotPollingRetry, RetryPolicy
 from pyronix_cloud.panel_feed import PanelFeed
 from pyronix_cloud.session import ProtocolSession
@@ -36,7 +35,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
     from types import TracebackType
 
-    from pyronix_cloud.models import LogEntry
     from pyronix_cloud.panel_feed import SnapshotListener
     from pyronix_cloud.panel_state import PanelSnapshot
     from pyronix_cloud.websocket import Connector
@@ -232,17 +230,6 @@ class PyronixClient:
                 self._timeouts.command,
                 tuple(areas),
             )
-
-    async def read_log(self, count: int = 10) -> tuple[LogEntry, ...]:
-        """Read the panel's latest ``count`` events; nothing on the panel changes.
-
-        Raises:
-            PyronixError: Not connected, or no answer in time.
-        """
-        with self._command_guard.hold():
-            connection = self._require_connection()
-            within = self._timeouts.command
-            return await read_log(connection, self._feed, within, count)
 
     async def close(self) -> None:
         """Say goodbye and close the socket.

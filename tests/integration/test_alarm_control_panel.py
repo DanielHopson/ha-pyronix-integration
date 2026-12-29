@@ -20,7 +20,7 @@ from custom_components.pyronix_cloud.const import DOMAIN
 from pyronix_cloud.testing import dump
 from pyronix_cloud.testing.fake_cloud import CloudBehaviour, FakeCloud
 from pyronix_cloud.testing.fake_panel import PanelBehaviour
-from tests.integration.conftest import PERSISTENT, state_changing, until
+from tests.integration.conftest import PERSISTENT, until
 
 if TYPE_CHECKING:
     from homeassistant.core import HomeAssistant
@@ -82,7 +82,7 @@ async def call(hass: HomeAssistant, service: str, key: str = "alarm") -> None:
 def last_commands(cloud: FakeCloud) -> list[bytes]:
     panel = cloud.sessions[-1].panel
     assert panel is not None
-    return state_changing(panel.received_commands)
+    return panel.received_commands
 
 
 async def test_level_entity(hass: HomeAssistant, loaded: MockConfigEntry) -> None:

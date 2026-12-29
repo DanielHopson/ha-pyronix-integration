@@ -24,7 +24,7 @@ from custom_components.pyronix_cloud.const import (
     MODE_PERSISTENT,
     ConnectionState,
 )
-from pyronix_cloud import NO_RETRY, Backoff, RetryPolicy, Timeouts, commands
+from pyronix_cloud import NO_RETRY, Backoff, RetryPolicy, Timeouts
 from pyronix_cloud.testing import dump
 from pyronix_cloud.testing.fake_cloud import CloudBehaviour, FakeCloud
 from pyronix_cloud.testing.fake_panel import FakePanel, PanelBehaviour
@@ -58,11 +58,6 @@ class Gate:
     def __init__(self) -> None:
         self.hang = False
         self.error: Exception | None = None
-
-
-def state_changing(received: list[bytes]) -> list[bytes]:
-    """Leave out event log requests, which only read."""
-    return [c for c in received if c[0] != commands.REQUEST_LOG]
 
 
 def said_goodbye(session: CloudSession) -> bool:
