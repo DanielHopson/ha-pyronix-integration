@@ -113,7 +113,8 @@ Using another model or firmware version? Reports, good or bad, help everyone; pl
 |---|---|
 | `alarm_control_panel` | One entity per panel on level-set panels: level A → *away*, B → *night*, C → *custom bypass*. State comes from the panel's area status codes. Arming stops with the reason if an input is open; the *Force arm* action omits open inputs, as the app does (see [Arming and force arming](#arming-and-force-arming)). Area-set panels get one entity per area. |
 | `binary_sensor` | One per input (zone): open/closed. |
-| `sensor` | Diagnostic: connection state (disabled by default) and fault count. *Live updates resume*: when a pause ends. |
+| `button` | *Refresh now* reads the panel at once. |
+| `sensor` | Diagnostic: connection state (disabled by default) and fault count, with the fault names in its `faults` attribute. *Last event*: the panel's event log, newest first in its `events` attribute (on-demand mode). *Last updated*: when the panel was last heard from. *Live updates resume*: when a pause ends. |
 | `switch` | *Live updates*: on keeps the persistent session open, off polls instead. |
 | `button` | *Pause live updates*: frees the panel for the app for the pause length in the options. |
 | Device info | The panel firmware version, updated when the panel reports a new one. |

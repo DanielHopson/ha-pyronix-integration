@@ -1,6 +1,9 @@
 {
   "entity": {
     "button": {
+      "refresh": {
+        "default": "mdi:refresh"
+      },
       "pause_live_updates": {
         "default": "mdi:pause-circle-outline"
       }
@@ -16,6 +19,9 @@
       },
       "faults": {
         "default": "mdi:alert-circle-outline"
+      },
+      "last_event": {
+        "default": "mdi:history"
       },
       "live_updates_resume": {
         "default": "mdi:timer-play-outline"

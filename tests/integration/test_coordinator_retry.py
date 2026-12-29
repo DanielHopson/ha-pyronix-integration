@@ -22,6 +22,7 @@ from tests.integration.conftest import (
     PERSISTENT,
     link_state,
     said_goodbye,
+    state_changing,
     until,
 )
 
@@ -47,7 +48,7 @@ def commands_sent(cloud: FakeCloud) -> list[bytes]:
         command
         for session in cloud.sessions
         if session.panel is not None
-        for command in session.panel.received_commands
+        for command in state_changing(session.panel.received_commands)
     ]
 
 

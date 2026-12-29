@@ -22,6 +22,7 @@ from pyronix_cloud.errors import (
     PyronixError,
     PyronixTimeoutError,
 )
+from pyronix_cloud.models import LogDocument
 from pyronix_cloud.panel_state import PanelSnapshot, PanelStateTracker
 from pyronix_cloud.session import DocumentReceived, Stage, StageChanged
 
@@ -29,6 +30,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from pyronix_cloud.connection import SessionEvent
+    from pyronix_cloud.models import LogEntry
     from pyronix_cloud.settings import Timeouts
 
 _LOGGER = logging.getLogger(__name__)
@@ -53,6 +55,16 @@ class PanelFeed:
         self._end_error: PyronixError | None = None
         self._stage = Stage.IDLE
         self._deadline = 0.0
+        self._log: tuple[LogEntry, ...] | None = None
+
+    @property
+    def log(self) -> tuple[LogEntry, ...] | None:
+        """The last event log received since :meth:`clear_log`."""
+        return self._log
+
+    def clear_log(self) -> None:
+        """Forget the event log, before asking for a new one."""
+        self._log = None
 
     @property
     def snapshot(self) -> PanelSnapshot:
@@ -164,6 +176,9 @@ class PanelFeed:
             document = parse_document(text)
         except DocumentError as err:
             _LOGGER.warning("Skipped a panel document that did not parse: %s", err)
+            return
+        if isinstance(document, LogDocument):
+            self._log = document.entries
             return
         if not self._tracker.apply(document):
             return

@@ -199,7 +199,7 @@
       "message": "Automations and scripts are not allowed to arm or disarm this panel. An admin can allow them in the integration's options."
     },
     "arm_refused": {
-      "message": "{area} cannot be armed: {reason}. Close it, or use the Force arm action to omit open inputs."
+      "message": "{area} cannot be armed: {reason}. Close any open door or clear the fault on the panel, or use the Force arm action to set anyway."
     },
     "live_updates_off": {
       "message": "Live updates are off, so there is nothing to pause. Turn on the Live updates switch first."
@@ -210,6 +210,9 @@
   },
   "entity": {
     "button": {
+      "refresh": {
+        "name": "Refresh now"
+      },
       "pause_live_updates": {
         "name": "Pause live updates"
       }
@@ -229,6 +232,12 @@
       },
       "live_updates_resume": {
         "name": "Live updates resume"
+      },
+      "last_event": {
+        "name": "Last event"
+      },
+      "last_updated": {
+        "name": "Last updated"
       },
       "set_level": {
         "name": "Set level"
